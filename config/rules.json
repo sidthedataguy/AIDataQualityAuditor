@@ -1,0 +1,37 @@
+[
+  {
+    "dataset": "global_superstore",
+    "column": "Sales",
+    "rule": "value >= 0",
+    "severity": "High",
+    "description": "Financial records cannot have negative sales values."
+  },
+  {
+    "dataset": "la_crime_data",
+    "column": "Vict Age",
+    "rule": "value BETWEEN 0 AND 120",
+    "severity": "High",
+    "description": "Victim age must be a realistic human age range."
+  },
+  {
+    "dataset": "la_crime_data",
+    "column": "DATE OCC",
+    "rule": "date <= Date Rptd",
+    "severity": "Critical",
+    "description": "Occurrence date cannot be later than the report date."
+  },
+  {
+    "dataset": "u.s._chronic_disease_indicators",
+    "column": "DataValue",
+    "rule": "value IS NOT NULL",
+    "severity": "High",
+    "description": "Indicator values are required for health trend analysis."
+  },
+  {
+    "dataset": "u.s._chronic_disease_indicators",
+    "column": "YearStart",
+    "rule": "value <= YearEnd",
+    "severity": "Medium",
+    "description": "The start year of the study cannot exceed the end year."
+  }
+]

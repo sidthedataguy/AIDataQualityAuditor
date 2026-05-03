@@ -1,0 +1,90 @@
+
+ 1. Repository File Structure
+Organize your files to clearly demonstrate the Medallion transition from Bronze to Gold.
+
+
+AIDataQualityAuditor/
+├── data/
+│   ├── raw/           Bronze: Source CSVs[cite: 10]
+│   ├── output/        Silver: Technical JSON Artifacts[cite: 10]
+│   └── reports/       Gold: Final Agentic Audit Reports[cite: 5]
+├── config/
+│   └── rules.json     Governance Policy Store[cite: 10]
+├── src/
+│   ├── agents/
+│   │   ├── state.py   AuditState (TypedDict)[cite: 4]
+│   │   └── nodes.py   Agent Logic (Summarizer, Policy, Writer)[cite: 3]
+│   └── governance/
+│       └── rag.py     Pure Python RAG Implementation[cite: 1]
+├── app.py             PHASE 1: Profiling & Ingestion[cite: 10]
+├── main_agent.py      PHASE 2: Agentic Orchestration[cite: 5]
+├── requirements.txt   Dependency List[cite: 5]
+└── README.md          User Deployment Guide
+
+
+
+2. Comprehensive Deployment Guide (README.md)
+
+Step 1: Environment Setup
+
+1. Clone the Repository:
+   
+   git clone https://github.com/yourusername/AIDataQualityAuditor.git
+   cd AIDataQualityAuditor
+   
+2. Setup Virtual Environment:
+   
+   python -m venv venv
+   .\venv\Scripts\activate
+   
+3. Install Core Dependencies:
+   
+   pip install -r requirements.txt
+   
+   *Note: This configuration uses a lightweight footprint to avoid Windows DLL conflicts.*
+
+Step 2: Initialize Local Models
+Ensure Ollama is running and the following models are available:
+
+ollama pull llama3.2:1b
+ollama pull nomic-embed-text
+
+
+Step 3: Execution Workflow
+
+PHASE 1: Technical Profiling (Bronze to Silver)
+Run `app.py` to process raw datasets. This script performs data profiling, detects anomalies (missing values, outliers, duplicates), and indexes governance rules[cite: 10].
+
+python app.py
+
+*Output: Technical JSON files created in `data/output/`.*
+
+PHASE 2: Agentic Audit (Silver to Gold)
+Run `main_agent.py` to initiate the reasoning flow. The multi-agent system (Summarizer, Policy Agent, and Writer) will analyze the Silver artifacts and generate the final audit[cite: 3, 5].
+
+python main_agent.py
+
+*Output: Professional `_AUDIT.md` reports saved in `data/reports/`*
+
+
+
+ 3. Pushing to GitHub
+Run these commands in your project root to publish your work:
+
+1. Initialize and Stage:
+   
+   git init
+   git add .
+   git commit -m "feat: implement medallion agentic auditor with pure python RAG"
+   
+2. Connect and Push:
+   
+   git remote add origin https://github.com/yourusername/AIDataQualityAuditor.git
+   git branch -M main
+   git push -u origin main
+   
+
+Final Validation
+* Stability: By using a Pure Python RAG, you've ensured it runs on any Windows machine without database locks.
+* Separation of Concerns: `app.py` handles the data engineering, while `main_agent.py` handles the AI orchestration.
+* Traceability: The `AuditState` ensures every agent's contribution is recorded in the final Gold-tier artifact.

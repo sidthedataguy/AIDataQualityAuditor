@@ -1,0 +1,17 @@
+AIDataQualityAuditor/
+├── data/
+│   ├── raw/           # Bronze: Source CSVs
+│   ├── output/        # Silver: Technical JSON Artifacts
+│   └── reports/       # Gold: Final Agentic Audit Reports
+├── config/
+│   └── rules.json     # Governance Policy Store[cite: 10]
+├── src/
+│   ├── agents/
+│   │   ├── state.py   # AuditState (TypedDict)[cite: 4]
+│   │   └── nodes.py   # Agent Logic (Summarizer, Policy, Writer)[cite: 3]
+│   └── governance/
+│       └── rag.py     # Pure Python RAG Implementation
+├── app.py             # PHASE 1: Profiling & Ingestion[cite: 10]
+├── main_agent.py      # PHASE 2: Agentic Orchestration[cite: 5]
+├── requirements.txt   # Dependency List[cite: 5]
+└── README.md          # User Deployment Guide

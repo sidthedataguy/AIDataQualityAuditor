@@ -1,0 +1,12 @@
+# Environments
+venv/
+.env
+
+# Data artifacts (Upload only the folder structure, not the files)
+data/raw/*
+data/output/*
+data/reports/*
+
+# Python cache
+__pycache__/
+*.pyc

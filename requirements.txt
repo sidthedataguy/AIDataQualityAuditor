@@ -1,0 +1,11 @@
+# Data Processing
+pandas
+
+# LLM & Orchestration
+langchain
+langchain-ollama
+langchain-community
+
+# Typing & Logic
+pydantic
+typing-extensions
